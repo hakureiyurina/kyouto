@@ -85,7 +85,7 @@
        メインレイアウト
        ========================================= */
     main {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 3.5rem 1.5rem;
     }
@@ -204,7 +204,7 @@
     }
 
     /* =========================================
-       スポット紹介カード
+       スポット紹介カード（グリッド）
        ========================================= */
     .spot-grid {
       display: grid;
@@ -267,6 +267,45 @@
       background-color: var(--bg-washi);
       padding: 0.5rem 0.8rem;
       border-left: 3px solid var(--accent-matcha);
+    }
+
+    /* =========================================
+       グルメ・お土産情報（リスト形式）
+       ========================================= */
+    .info-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 1.8rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.1rem;
+      color: var(--accent-matcha);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 0.5rem;
+    }
+
+    .info-box ul {
+      list-style: none;
+    }
+
+    .info-box li {
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .info-box li strong {
+      color: var(--text-sumi);
+      display: inline-block;
+      margin-right: 0.4rem;
     }
 
     /* =========================================
@@ -339,17 +378,6 @@
       margin-top: 0.8rem;
       text-align: right;
     }
-
-    /* =========================================
-       フッター
-       ========================================= */
-    footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      border-top: 1px solid var(--border-line);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
@@ -373,7 +401,6 @@
         </div>
 
         <div class="weather-display" id="weatherDisplay">
-          <!-- 初期表示：春 -->
           <div class="weather-header">
             <span class="weather-title" id="wTitle">春の京都（桜と新緑の季節）</span>
             <span class="weather-temp" id="wTemp">平均気温：約10℃〜21℃</span>
@@ -384,7 +411,7 @@
       </div>
     </section>
 
-    <!-- 観光エリア・名所紹介 -->
+    <!-- 観光エリア・名所紹介（スポットを拡充） -->
     <section>
       <h2 class="section-title">主な名所と佇まい</h2>
       <div class="spot-grid">
@@ -408,6 +435,53 @@
           <p>全国に約三万社ある稲荷神社の総本宮。稲荷山の参道に幾重にも連なる朱色の千本鳥居が幻想的な空間を作ります。</p>
           <div class="spot-meta">終日参拝可 / JR奈良線「稲荷駅」すぐ</div>
         </article>
+
+        <article class="spot-card">
+          <span class="spot-area">北山エリア</span>
+          <h3>金閣寺（鹿苑寺）</h3>
+          <p>相国寺の塔頭寺院。鏡湖池に映える黄金色の舎利殿（金閣）が美しく、室町北山文化の華麗な姿を現在に伝えています。</p>
+          <div class="spot-meta">拝観：9:00〜17:00 / 市バス「金閣寺道」下車</div>
+        </article>
+
+        <article class="spot-card">
+          <span class="spot-area">中京・中心部</span>
+          <h3>錦市場と先斗町</h3>
+          <p>「京の台所」と呼ばれる全長約390mの商店街と、鴨川沿いに石畳の路地が続く風情ある花街。食べ歩きや夕食に最適です。</p>
+          <div class="spot-meta">店舗により異なる / 地下鉄「四条駅」徒歩3分</div>
+        </article>
+
+        <article class="spot-card">
+          <span class="spot-area">洛東エリア</span>
+          <h3>銀閣寺（慈照寺）と哲学の道</h3>
+          <p>わびすけの美を伝える東山文化の代表的建造物。観音殿（銀閣）と白砂の庭園が静寂に包まれ、疏水沿いの散策路に続きます。</p>
+          <div class="spot-meta">拝観：8:30〜17:00 / 市バス「銀閣寺道」下車</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- グルメ・お土産情報セクション（新設） -->
+    <section>
+      <h2 class="section-title">京の味覚とお土産のヒント</h2>
+      <div class="info-list-grid">
+        <div class="info-box">
+          <h3>定番の京グルメ</h3>
+          <ul>
+            <li><strong>おばんざい：</strong>季節の野菜や乾物を中心にした、家庭的で優しい味わいの京都の惣菜。</li>
+            <li><strong>京うどん・そば：</strong>昆布と鰹節の出汁が効いた、柔らかめの麺と薄口醤油の上品なスープ。</li>
+            <li><strong>抹茶スイーツ：</strong>宇治茶を使用した濃厚な抹茶パフェやジェラート、和菓子が街中に点在。</li>
+            <li><strong>湯豆腐・生麩：</strong>南禅寺周辺や嵐山で愛される、大豆の旨味と独特の食感を楽しめる名物。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>おすすめの定番みやげ</h3>
+          <ul>
+            <li><strong>生八ッ橋：</strong>ニッキや抹茶の風味豊かな生地で、あんこを包んだ京都を代表する銘菓。</li>
+            <li><strong>京漬物：</strong>千枚漬け、すぐき、柴漬けなど、ご飯やお茶漬けに合う伝統の味わい。</li>
+            <li><strong>和雑貨・香：</strong>清水焼の器や、伝統的な和紙を使った文房具、お香や線香など。</li>
+            <li><strong>抹茶・日本茶：</strong>宇治の上質な緑茶や、自宅で楽しめるティーバッグタイプの抹茶。</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -430,7 +504,7 @@
       </ul>
     </section>
 
-    <!-- 埋め込みGoogle Map -->
+    <!-- 埋め込み Google Map -->
     <section>
       <h2 class="section-title">京都市街 広域地図</h2>
       <div class="map-wrapper">
@@ -448,51 +522,44 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 京の散策しおり</p>
-  </footer>
-
   <script>
-    // 季節ごとの気候・服装データ
     const seasonData = {
       spring: {
         title: "春の京都（桜と新緑の季節）",
         temp: "平均気温：約10℃〜21℃",
         desc: "昼間はぽかぽかと過ごしやすい陽気が続きますが、朝晩はまだ肌寒さを感じることがあります。桜の開花時期には多くの人で賑わいます。",
-        advice: "服装の注意点：日中はシャツや薄手のカーディガンで快適ですが、朝晩の冷え込みに備えてトレンチコートや軽めのアウターがあると安心です。"
+        advice: "日中はシャツや薄手のカーディガンで快適ですが、朝晩の冷え込みに備えてトレンチコートや軽めのアウターがあると安心です。"
       },
       summer: {
         title: "夏の京都（底冷えならぬ『底暑』の季節）",
         temp: "平均気温：約24℃〜33℃以上",
         desc: "盆地特有の蒸し暑さがあり、夏の暑さは厳しめです。夕立が降ることも多く、祇園祭などの伝統行事が熱気とともに開催されます。",
-        advice: "服装の注意点：通気性の良い半袖やリネン素材など軽装が基本ですが、寺社内の建物内や強い日差し対策、冷房の効いた室内用に薄手の羽織りものがあると便利です。"
+        advice: "通気性の良い半袖やリネン素材など軽装が基本ですが、寺社内の建物内や強い日差し対策、冷房の効いた室内用に薄手の羽織りものがあると便利です。"
       },
       autumn: {
         title: "秋の京都（紅葉と澄んだ空気の季節）",
         temp: "平均気温：約12℃〜23℃",
         desc: "気候が最も安定して過ごしやすい季節です。晩秋にかけて境内や山々が赤や黄色に染まり、多くの観光客が訪れます。",
-        advice: "服装の注意点：日中は長袖シャツやカットソーで快適に歩けますが、夕方以降や山間部（嵐山や高雄など）では気温が下がるため、ジャケットやストールが活躍します。"
+        advice: "日中は長袖シャツやカットソーで快適に歩けますが、夕方以降や山間部（嵐山や高雄など）では気温が下がるため、ジャケットやストールが活躍します。"
       },
       winter: {
         title: "冬の京都（静寂と底冷えの季節）",
         temp: "平均気温：約2℃〜10℃",
         desc: "盆地特有の「底冷え」と呼ばれる芯まで冷えるような寒さがあります。雪化粧をまとった金閣寺や寺院の庭園は息をのむ美しさです。",
-        advice: "服装の注意点：厚手のコート、マフラー、手袋、ニット帽など防寒対策を万全に。また、歴史ある寺社では床板を歩く際に足元が冷えるため、厚手の靴下があると快適です。"
+        advice: "厚手のコート、マフラー、手袋、ニット帽など防寒対策を万全に。また、歴史ある寺社では床板を歩く際に足元が冷えるため、厚手の靴下があると快適です。"
       }
     };
 
     function switchSeason(seasonKey) {
-      // ボタンのアクティブ状態を切替
       const buttons = document.querySelectorAll('.season-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
       event.currentTarget.classList.add('active');
 
-      // コンテンツを更新
       const data = seasonData[seasonKey];
       document.getElementById('wTitle').textContent = data.title;
       document.getElementById('wTemp').textContent = data.temp;
       document.getElementById('wDesc').textContent = data.desc;
-      document.getElementById('wAdvice').innerHTML = `<strong>服装の注意点：</strong>${data.advice.replace('服装の注意点：', '')}`;
+      document.getElementById('wAdvice').innerHTML = `<strong>服装の注意点：</strong>${data.advice}`;
     }
   </script>
 
