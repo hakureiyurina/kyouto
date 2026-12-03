@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>京都観光案内 | KYOTO GUIDE</title>
+  <title>京都 季節の装い・気候ガイド</title>
   <style>
-    /* =========================================
-       カラー・タイポグラフィ設定
-       ========================================= */
     :root {
-      --bg-washi: #F7F5F0;       /* 生成り・和紙色 */
-      --bg-card: #FFFFFF;        /* 白練色 */
-      --text-sumi: #242424;      /* 墨色 */
-      --text-muted: #5E5E5E;     /* 鈍色 */
-      --accent-matcha: #2C4A3E;  /* 濃緑・抹茶色 */
-      --accent-shu: #B83B2A;     /* 朱色 */
-      --border-line: #DCD8CE;    /* 罫線色 */
+      --bg-washi: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --text-sumi: #242424;
+      --text-muted: #5E5E5E;
+      --accent-matcha: #2C4A3E;
+      --accent-shu: #B83B2A;
+      --border-line: #DCD8CE;
     }
 
     * {
@@ -30,321 +27,172 @@
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
       line-height: 1.9;
       letter-spacing: 0.06em;
-      /* オリジナルCSSによる微細な和紙風テクスチャ */
       background-image: 
         radial-gradient(var(--border-line) 0.5px, transparent 0.5px),
         radial-gradient(var(--border-line) 0.5px, var(--bg-washi) 0.5px);
       background-size: 24px 24px;
       background-position: 0 0, 12px 12px;
+      padding: 2rem 1rem;
     }
 
-    /* =========================================
-       ヘッダー（kyouto.png を背景に設定）
-       ========================================= */
-    header {
-      /* 写真の上に濃緑の半透明オーバーレイを重ねて文字を読みやすくする */
-      background-color: var(--accent-matcha);
-      background-image: 
-        linear-gradient(rgba(30, 52, 43, 0.72), rgba(20, 36, 30, 0.82)),
-        url("kyouto.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-
-      color: var(--bg-washi);
-      padding: 6.5rem 1.5rem 6rem;
-      text-align: center;
-      border-bottom: 6px solid var(--accent-shu);
-      position: relative;
-    }
-
-    .header-sub {
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.35em;
-      color: #D6E0DC;
-      margin-bottom: 0.8rem;
-      display: block;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    header h1 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: normal;
-      letter-spacing: 0.25em;
-      margin-bottom: 1.2rem;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-    }
-
-    header p {
-      font-size: 0.95rem;
-      color: #F0F3F2;
-      max-width: 540px;
+    .container {
+      max-width: 600px;
       margin: 0 auto;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
     }
 
-    /* =========================================
-       メインレイアウト
-       ========================================= */
-    main {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem;
-    }
-
-    section {
-      margin-bottom: 4.5rem;
-    }
-
-    .section-title {
-      font-size: 1.4rem;
+    h2 {
+      font-size: 1.25rem;
       font-weight: normal;
       color: var(--accent-matcha);
       border-bottom: 1px solid var(--accent-matcha);
-      padding-bottom: 0.6rem;
-      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.6rem;
     }
 
-    /* CSSのみで描画する朱色の菱形アクセント */
-    .section-title::before {
+    h2::before {
       content: "";
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       background-color: var(--accent-shu);
       transform: rotate(45deg);
     }
 
-    /* =========================================
-       スポット紹介カード（文字と装飾線のみ）
-       ========================================= */
-    .spot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .spot-card {
-      background-color: var(--bg-card);
+    /* 季節セレクター */
+    .season-selector {
+      display: flex;
+      background: var(--bg-washi);
       border: 1px solid var(--border-line);
-      padding: 1.8rem;
-      position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      padding: 4px;
+      border-radius: 4px;
+      gap: 4px;
+      margin-bottom: 1.5rem;
     }
 
-    .spot-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    /* カード右上の和風コーナー装飾 */
-    .spot-card::after {
-      content: "";
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 16px;
-      height: 16px;
-      border-top: 2px solid var(--accent-shu);
-      border-right: 2px solid var(--accent-shu);
-    }
-
-    .spot-area {
-      font-family: sans-serif;
-      font-size: 0.75rem;
-      color: var(--accent-shu);
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .spot-card h3 {
-      font-size: 1.2rem;
-      font-weight: normal;
-      margin-bottom: 0.8rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px dashed var(--border-line);
-    }
-
-    .spot-card p {
-      font-size: 0.9rem;
+    .season-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
       color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .spot-meta {
-      font-family: sans-serif;
-      font-size: 0.8rem;
-      color: var(--text-sumi);
-      background-color: var(--bg-washi);
-      padding: 0.5rem 0.8rem;
-      border-left: 3px solid var(--accent-matcha);
-    }
-
-    /* =========================================
-       観光の心得（テキストリスト）
-       ========================================= */
-    .manner-list {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-line);
-      padding: 2rem;
-      list-style: none;
-    }
-
-    .manner-list li {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border-line);
-    }
-
-    .manner-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .manner-list li:first-child {
-      padding-top: 0;
-    }
-
-    .manner-list strong {
-      color: var(--accent-matcha);
-      display: block;
-      margin-bottom: 0.3rem;
-      font-size: 1.05rem;
-    }
-
-    .manner-list span {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================================
-       埋め込み Google Map エリア
-       ========================================= */
-    .map-wrapper {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-line);
-      padding: 1rem;
-    }
-
-    .map-container {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%; /* 16:9 アスペクト比 */
-      height: 0;
-      overflow: hidden;
-      border: 1px solid var(--border-line);
-    }
-
-    .map-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      filter: contrast(0.95) saturate(0.85);
-    }
-
-    .map-caption {
+      padding: 8px 4px;
       font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.8rem;
-      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      text-align: center;
     }
 
-    /* =========================================
-       フッター
-       ========================================= */
-    footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      border-top: 1px solid var(--border-line);
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .season-btn.active {
+      background-color: var(--accent-matcha);
+      color: #fff;
+    }
+
+    /* アドバイス表示枠（kyouto.png 背景付き） */
+    .advice-box {
+      background-color: var(--accent-matcha);
+      background-image: 
+        linear-gradient(rgba(30, 52, 43, 0.8), rgba(20, 36, 30, 0.88)),
+        url("kyouto.png");
+      background-size: cover;
+      background-position: center;
+      color: #F0F3F2;
+      padding: 2rem;
+      border-left: 4px solid var(--accent-shu);
+    }
+
+    .advice-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .advice-temp {
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #D6E0DC;
+    }
+
+    .advice-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <span class="header-sub">KYOTO TRAVEL GUIDE</span>
-    <h1>京の散策しおり</h1>
-    <p>千年の都が育んだ静寂と伝統。言葉と地図を頼りに巡る、シンプルな京都案内。</p>
-  </header>
+  <div class="container">
+    <h2>京都 季節の装い・気候シミュレータ</h2>
+    
+    <!-- 切り替えボタン -->
+    <div class="season-selector" id="season-selector">
+      <button class="season-btn active" data-season="spring">春 (3〜5月)</button>
+      <button class="season-btn" data-season="summer">夏 (6〜8月)</button>
+      <button class="season-btn" data-season="autumn">秋 (9〜11月)</button>
+      <button class="season-btn" data-season="winter">冬 (12〜2月)</button>
+    </div>
 
-  <main>
-    <!-- 観光エリア・名所紹介 -->
-    <section>
-      <h2 class="section-title">主な名所と佇まい</h2>
-      <div class="spot-grid">
-        <article class="spot-card">
-          <span class="spot-area">東山エリア</span>
-          <h3>清水寺と産寧坂</h3>
-          <p>音羽山の中腹に佇む古刹。懸造りの本堂から京都市街を一望でき、門前の石畳には伝統的な町家が連なります。</p>
-          <div class="spot-meta">拝観：6:00〜18:00 / 市バス「五条坂」下車</div>
-        </article>
-
-        <article class="spot-card">
-          <span class="spot-area">嵐山エリア</span>
-          <h3>渡月橋と竹林の小径</h3>
-          <p>桂川に架かる木造欄干の橋と、天を突くように伸びる青竹の並木道。四季折々の山の彩りと風の音を感じられます。</p>
-          <div class="spot-meta">散策自由 / 嵐電「嵐山駅」徒歩すぐ</div>
-        </article>
-
-        <article class="spot-card">
-          <span class="spot-area">伏見エリア</span>
-          <h3>伏見稲荷大社</h3>
-          <p>全国に約三万社ある稲荷神社の総本宮。稲荷山の参道に幾重にも連なる朱色の千本鳥居が幻想的な空間を作ります。</p>
-          <div class="spot-meta">終日参拝可 / JR奈良線「稲荷駅」すぐ</div>
-        </article>
+    <!-- 結果表示エリア -->
+    <div class="advice-box" id="advice-box">
+      <div class="advice-title">
+        <span id="advice-title">春の散策アドバイス</span>
+        <span class="advice-temp" id="advice-temp">平均気温：約10℃〜20℃</span>
       </div>
-    </section>
-
-    <!-- 観光の心得 -->
-    <section>
-      <h2 class="section-title">京を歩く際の心得</h2>
-      <ul class="manner-list">
-        <li>
-          <strong>移動は鉄道と徒歩を中心に</strong>
-          <span>京都市内の道路は混雑しやすいため、JR・地下鉄・私鉄を組み合わせて最寄り駅まで移動し、そこから歩くのが最も確実です。</span>
-        </li>
-        <li>
-          <strong>朝の時間帯を活用する</strong>
-          <span>多くの寺院は早朝6時〜8時頃から開門しています。朝の澄んだ空気のなかでは、静かに庭園や建築と向き合うことができます。</span>
-        </li>
-        <li>
-          <strong>私道・寺社境内での配慮</strong>
-          <span>祇園周辺などの細い路地には私有地が多く含まれます。立ち入り禁止の標識や撮影禁止エリアの案内に従って散策をお楽しみください。</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 埋め込みGoogle Map -->
-    <section>
-      <h2 class="section-title">京都市街 広域地図</h2>
-      <div class="map-wrapper">
-        <div class="map-container">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52286.67883924782!2d135.7292401!3d35.0116363!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001a8d6cd3cc3f1%3A0xc0961d366bbb1d3d!2z5Lqs6YO95bqc5Lqs6YO95biC!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade"
-            title="京都市のGoogleマップ">
-          </iframe>
-        </div>
-        <p class="map-caption">※地図の拡大・縮小や経路検索はマップ内の操作から行えます。</p>
+      <div class="advice-text" id="advice-text">
+        寒暖差が大きい時期です。薄手のジャケットやストールを一枚持参すると、朝晩の冷え込みや神社仏閣の陰でも快適に過ごせます。
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <footer>
-    <p>&copy; 京の散策しおり</p>
-  </footer>
+  <script>
+    const seasonData = {
+      spring: {
+        title: "春の散策アドバイス",
+        temp: "平均気温：約10℃〜20℃",
+        text: "寒暖差が大きい時期です。薄手のジャケットやストールを一枚持参すると、朝晩の冷え込みや神社仏閣の陰でも快適に過ごせます。"
+      },
+      summer: {
+        title: "夏の散策アドバイス",
+        temp: "平均気温：約25℃〜35℃",
+        text: "底冷えならぬ『盆地の底暑』があります。日傘やこまめな水分補給が欠かせません。早朝の涼しい時間帯の散策がおすすめです。"
+      },
+      autumn: {
+        title: "秋の散策アドバイス",
+        temp: "平均気温：約12℃〜22℃",
+        text: "紅葉シーズンの夕方は気温が急に下がります。重ね着で体温調節しやすい服装で、混雑を避けて公共交通機関をご利用ください。"
+      },
+      winter: {
+        title: "冬の散策アドバイス",
+        temp: "平均気温：約3℃〜10℃",
+        text: "底冷えが厳しくなる季節です。手袋やマフラー、カイロなど防寒対策を万全に。雪化粧の金閣寺や清水寺に出合える幸運もあるかもしれません。"
+      }
+    };
+
+    const seasonBtns = document.querySelectorAll('.season-btn');
+    seasonBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        seasonBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = btn.getAttribute('data-season');
+        document.getElementById('advice-title').textContent = seasonData[s].title;
+        document.getElementById('advice-temp').textContent = seasonData[s].temp;
+        document.getElementById('advice-text').textContent = seasonData[s].text;
+      });
+    });
+  </script>
 
 </body>
 </html>
