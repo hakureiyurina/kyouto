@@ -115,8 +115,18 @@
       transform: rotate(45deg);
     }
 
+    .badge-live {
+      font-family: sans-serif;
+      font-size: 0.7rem;
+      background-color: var(--accent-shu);
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.08em;
+      margin-left: auto;
+    }
+
     /* =========================================
-       季節シミュレータ（トグル）
+       1. リアルタイム天気 ＆ 季節シミュレータ
        ========================================= */
     .simulator-box {
       background-color: var(--bg-card);
@@ -126,12 +136,12 @@
 
     .season-buttons {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.8rem;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
       margin-bottom: 1.8rem;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 700px) {
       .season-buttons {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -141,12 +151,11 @@
       background-color: var(--bg-washi);
       border: 1px solid var(--border-line);
       color: var(--text-sumi);
-      padding: 0.7rem;
+      padding: 0.65rem 0.5rem;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s ease;
-      letter-spacing: 0.1em;
     }
 
     .season-btn:hover {
@@ -204,7 +213,158 @@
     }
 
     /* =========================================
-       スポット紹介カード（グリッド）
+       2. Googleスプレッドシート連携（行事・速報）
+       ========================================= */
+    .sheets-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 2rem;
+    }
+
+    .sheets-status {
+      font-family: sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .event-list {
+      list-style: none;
+    }
+
+    .event-item {
+      padding: 1rem 0;
+      border-bottom: 1px dashed var(--border-line);
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    @media (max-width: 600px) {
+      .event-item {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .event-date {
+      font-family: sans-serif;
+      font-size: 0.82rem;
+      color: var(--accent-shu);
+      font-weight: bold;
+    }
+
+    .event-content strong {
+      color: var(--accent-matcha);
+      font-size: 1.02rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .event-content span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       3. 京都市オープンデータ（CSV連携・検索）
+       ========================================= */
+    .opendata-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 2rem;
+    }
+
+    .opendata-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-washi);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-sumi);
+    }
+
+    .csv-upload-label {
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      background-color: var(--accent-matcha);
+      color: var(--bg-washi);
+      padding: 0.68rem 1rem;
+      cursor: pointer;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+
+    .csv-upload-label:hover {
+      opacity: 0.88;
+    }
+
+    #csvFileInput {
+      display: none;
+    }
+
+    .opendata-table-wrap {
+      overflow-x: auto;
+      max-height: 340px;
+      border: 1px solid var(--border-line);
+    }
+
+    table.opendata-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    table.opendata-table th {
+      background-color: var(--bg-washi);
+      color: var(--accent-matcha);
+      font-weight: bold;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-line);
+      position: sticky;
+      top: 0;
+    }
+
+    table.opendata-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-line);
+      color: var(--text-sumi);
+    }
+
+    table.opendata-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .opendata-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+    }
+
+    /* =========================================
+       スポット紹介カード
        ========================================= */
     .spot-grid {
       display: grid;
@@ -270,7 +430,7 @@
     }
 
     /* =========================================
-       グルメ・お土産情報（リスト形式）
+       グルメ・お土産情報
        ========================================= */
     .info-list-grid {
       display: grid;
@@ -306,42 +466,6 @@
       color: var(--text-sumi);
       display: inline-block;
       margin-right: 0.4rem;
-    }
-
-    /* =========================================
-       観光の心得
-       ========================================= */
-    .manner-list {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-line);
-      padding: 2rem;
-      list-style: none;
-    }
-
-    .manner-list li {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border-line);
-    }
-
-    .manner-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .manner-list li:first-child {
-      padding-top: 0;
-    }
-
-    .manner-list strong {
-      color: var(--accent-matcha);
-      display: block;
-      margin-bottom: 0.3rem;
-      font-size: 1.05rem;
-    }
-
-    .manner-list span {
-      font-size: 0.9rem;
-      color: var(--text-muted);
     }
 
     /* =========================================
@@ -385,33 +509,85 @@
   <header>
     <span class="header-sub">KYOTO TRAVEL GUIDE</span>
     <h1>京の散策しおり</h1>
-    <p>千年の都が育んだ静寂と伝統。言葉と地図を頼りに巡る、シンプルな京都案内。</p>
+    <p>千年の都が育んだ静寂と伝統。リアルタイム気象・地域データとともに巡る京都案内。</p>
   </header>
 
   <main>
-    <!-- 現在の天気・気温シミュレータ / 季節切り替えトグル -->
+    <!-- 1. リアルタイム天気 ＆ 季節シミュレータ -->
     <section>
-      <h2 class="section-title">季節の気候・服装シミュレータ</h2>
+      <h2 class="section-title">
+        現在の京都気象・季節シミュレータ
+        <span class="badge-live">REALTIME API</span>
+      </h2>
       <div class="simulator-box">
         <div class="season-buttons">
-          <button class="season-btn active" onclick="switchSeason('spring')">春（3〜5月）</button>
-          <button class="season-btn" onclick="switchSeason('summer')">夏（6〜8月）</button>
-          <button class="season-btn" onclick="switchSeason('autumn')">秋（9〜11月）</button>
-          <button class="season-btn" onclick="switchSeason('winter')">冬（12〜2月）</button>
+          <button class="season-btn active" id="btn-live" onclick="switchSeason('live', this)">現在の京都</button>
+          <button class="season-btn" onclick="switchSeason('spring', this)">春（3〜5月）</button>
+          <button class="season-btn" onclick="switchSeason('summer', this)">夏（6〜8月）</button>
+          <button class="season-btn" onclick="switchSeason('autumn', this)">秋（9〜11月）</button>
+          <button class="season-btn" onclick="switchSeason('winter', this)">冬（12〜2月）</button>
         </div>
 
         <div class="weather-display" id="weatherDisplay">
           <div class="weather-header">
-            <span class="weather-title" id="wTitle">春の京都（桜と新緑の季節）</span>
-            <span class="weather-temp" id="wTemp">平均気温：約10℃〜21℃</span>
+            <span class="weather-title" id="wTitle">京都市の現在の気象データ取得中...</span>
+            <span class="weather-temp" id="wTemp">取得中</span>
           </div>
-          <p class="weather-desc" id="wDesc">昼間はぽかぽかと過ごしやすい陽気が続きますが、朝晩はまだ肌寒さを感じることがあります。桜の開花時期には多くの人で賑わいます。</p>
-          <div class="weather-advice" id="wAdvice"><strong>服装の注意点：</strong>日中はシャツや薄手のカーディガンで快適ですが、朝晩の冷え込みに備えてトレンチコートや軽めのアウターがあると安心です。</div>
+          <p class="weather-desc" id="wDesc">京都市（北緯35.01度・東経135.76度）の最新の気象情報を取得しています。</p>
+          <div class="weather-advice" id="wAdvice"><strong>服装の目安：</strong>気象データから最適な服装を判定します。</div>
         </div>
       </div>
     </section>
 
-    <!-- 観光エリア・名所紹介（スポットを拡充） -->
+    <!-- 2. Googleスプレッドシート連携（行事・お知らせ） -->
+    <section>
+      <h2 class="section-title">
+        京の歳時記・最新お知らせ
+        <span class="badge-live">GOOGLE SHEETS</span>
+      </h2>
+      <div class="sheets-box">
+        <div class="sheets-status">
+          <span id="sheetsStatusText">データソース：内蔵サンプル（GoogleスプレッドシートURL設定で自動同期）</span>
+        </div>
+        <ul class="event-list" id="eventList">
+          <!-- JavaScriptで自動描画 -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 京都市オープンデータ（CSV読み込み・検索） -->
+    <section>
+      <h2 class="section-title">
+        京都市オープンデータ 観光施設・Wi-Fi案内
+        <span class="badge-live">OPEN DATA</span>
+      </h2>
+      <div class="opendata-box">
+        <div class="opendata-controls">
+          <input type="text" id="openDataSearch" class="search-input" placeholder="エリア名・施設名・種別で絞り込み（例：東山、Wi-Fi、案内所）" oninput="filterOpenData()">
+          <label class="csv-upload-label" for="csvFileInput">京都市CSVを読み込む</label>
+          <input type="file" id="csvFileInput" accept=".csv" onchange="handleCsvUpload(event)">
+        </div>
+
+        <div class="opendata-table-wrap">
+          <table class="opendata-table">
+            <thead>
+              <tr id="openDataHeader">
+                <th>施設・スポット名</th>
+                <th>エリア・所在地</th>
+                <th>分類・設備</th>
+                <th>備考・利用時間</th>
+              </tr>
+            </thead>
+            <tbody id="openDataBody">
+              <!-- JavaScriptで自動描画 -->
+            </tbody>
+          </table>
+        </div>
+        <p class="opendata-note" id="openDataCount">※京都市オープンデータポータル等で公開されているCSVファイルを読み込んで表示することも可能です。</p>
+      </div>
+    </section>
+
+    <!-- 観光エリア・名所紹介 -->
     <section>
       <h2 class="section-title">主な名所と佇まい</h2>
       <div class="spot-grid">
@@ -459,7 +635,7 @@
       </div>
     </section>
 
-    <!-- グルメ・お土産情報セクション（新設） -->
+    <!-- グルメ・お土産情報 -->
     <section>
       <h2 class="section-title">京の味覚とお土産のヒント</h2>
       <div class="info-list-grid">
@@ -485,25 +661,6 @@
       </div>
     </section>
 
-    <!-- 観光の心得 -->
-    <section>
-      <h2 class="section-title">京を歩く際の心得</h2>
-      <ul class="manner-list">
-        <li>
-          <strong>移動は鉄道と徒歩を中心に</strong>
-          <span>京都市内の道路は混雑しやすいため、JR・地下鉄・私鉄を組み合わせて最寄り駅まで移動し、そこから歩くのが最も確実です。</span>
-        </li>
-        <li>
-          <strong>朝の時間帯を活用する</strong>
-          <span>多くの寺院は早朝6時〜8時頃から開門しています。朝の澄んだ空気のなかでは、静かに庭園や建築と向き合うことができます。</span>
-        </li>
-        <li>
-          <strong>私道・寺社境内での配慮</strong>
-          <span>祇園周辺などの細い路地には私有地が多く含まれます。立ち入り禁止の標識や撮影禁止エリアの案内に従って散策をお楽しみください。</span>
-        </li>
-      </ul>
-    </section>
-
     <!-- 埋め込み Google Map -->
     <section>
       <h2 class="section-title">京都市街 広域地図</h2>
@@ -523,6 +680,11 @@
   </main>
 
   <script>
+    /* =====================================================================
+       機能1：リアルタイム天気API（Open-Meteo）＆ 季節データ切替
+       ===================================================================== */
+    let liveWeatherCache = null;
+
     const seasonData = {
       spring: {
         title: "春の京都（桜と新緑の季節）",
@@ -550,17 +712,231 @@
       }
     };
 
-    function switchSeason(seasonKey) {
-      const buttons = document.querySelectorAll('.season-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-      event.currentTarget.classList.add('active');
+    // WMO天気コードを日本語に変換
+    function getWeatherText(code) {
+      if (code === 0) return "快晴";
+      if (code <= 3) return "晴れ・薄曇り";
+      if (code <= 48) return "霧";
+      if (code <= 67) return "雨";
+      if (code <= 77) return "雪";
+      if (code <= 82) return "にわか雨";
+      return "雷雨・荒天";
+    }
 
-      const data = seasonData[seasonKey];
+    // 気温に応じた服装アドバイス生成
+    function getClothingAdviceByTemp(temp) {
+      if (temp < 8) return "盆地特有の底冷えが感じられる気温です。厚手のコートやダウン、マフラー・手袋などしっかりとした防寒着でお出かけください。";
+      if (temp < 15) return "肌寒さを感じる気候です。トレンチコートやジャケット、ニットなど重ね着できる服装がおすすめです。";
+      if (temp < 22) return "散策に心地よい気温です。長袖シャツや薄手のカーディガンなど、体温調節しやすい服装が適しています。";
+      if (temp < 28) return "日中は汗ばむ陽気です。半袖や通気性の良い服装に加え、寺社や店内の冷房対策に薄い羽織りものがあると安心です。";
+      return "厳しい暑さです。涼しい服装と帽子・日傘を用意し、こまめな水分補給を心がけて散策してください。";
+    }
+
+    // 京都市（35.0116, 135.7681）の現在気象をOpen-Meteoから取得
+    async function fetchKyotoLiveWeather() {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FTokyo";
+        const res = await fetch(url);
+        const data = await res.json();
+        const current = data.current;
+        const temp = current.temperature_2m;
+        const humidity = current.relative_humidity_2m;
+        const wind = current.wind_speed_10m;
+        const weatherStr = getWeatherText(current.weather_code);
+
+        liveWeatherCache = {
+          title: `現在の京都市：${weatherStr}`,
+          temp: `現在気温：${temp}℃（湿度 ${humidity}%）`,
+          desc: `京都市中心部のリアルタイム観測データです（風速 ${wind}m/s）。そのまま今日の散策の目安にご活用ください。`,
+          advice: getClothingAdviceByTemp(temp)
+        };
+        renderWeather(liveWeatherCache);
+      } catch (e) {
+        liveWeatherCache = {
+          title: "現在の京都市（オフライン表示）",
+          temp: "リアルタイム取得待機中",
+          desc: "現在気象サーバーへ接続できませんでした。上の季節ボタンから各シーズンの気候目安をご覧いただけます。",
+          advice: "季節に応じた重ね着と歩きやすい靴での散策をおすすめします。"
+        };
+        renderWeather(liveWeatherCache);
+      }
+    }
+
+    function renderWeather(data) {
       document.getElementById('wTitle').textContent = data.title;
       document.getElementById('wTemp').textContent = data.temp;
       document.getElementById('wDesc').textContent = data.desc;
       document.getElementById('wAdvice').innerHTML = `<strong>服装の注意点：</strong>${data.advice}`;
     }
+
+    function switchSeason(seasonKey, btnElement) {
+      const buttons = document.querySelectorAll('.season-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      if (seasonKey === 'live') {
+        if (liveWeatherCache) renderWeather(liveWeatherCache);
+        else fetchKyotoLiveWeather();
+      } else {
+        renderWeather(seasonData[seasonKey]);
+      }
+    }
+
+    /* =====================================================================
+       機能2：Googleスプレッドシート連携（CSV公開URLから自動取得）
+       ===================================================================== */
+    // ★ご自身のGoogleスプレッドシートを「ファイル > 共有 > ウェブに公開 > CSV」で公開したURLをここに貼ると自動反映されます
+    const GOOGLE_SHEETS_CSV_URL = ""; 
+
+    const fallbackEvents = [
+      { date: "毎月21日", title: "弘法市（東寺 縁日）", detail: "世界遺産・東寺の境内に骨董品や古着、和菓子など約1,000軒の露店が並ぶ京都を代表する縁日です。" },
+      { date: "毎月25日", title: "天神市（北野天満宮 縁日）", detail: "学問の神様・菅原道真公にちなむ縁日。早朝から多くの参拝者と露店で賑わいます。" },
+      { date: "季節限定", title: "京都非公開文化財特別公開", detail: "普段は拝観できない寺院の障壁画や庭園が期間限定で公開されます。最新の公開日程は各社寺案内をご確認ください。" },
+      { date: "早朝拝観", title: "朝の禅寺散策と坐禅体験", detail: "南禅寺や建仁寺周辺では、朝の静寂の中で庭園拝観や坐禅体験に参加できる寺院が点在しています。" }
+    ];
+
+    async function loadGoogleSheetsData() {
+      const listEl = document.getElementById('eventList');
+      const statusEl = document.getElementById('sheetsStatusText');
+
+      if (!GOOGLE_SHEETS_CSV_URL) {
+        renderEvents(fallbackEvents);
+        return;
+      }
+
+      try {
+        const res = await fetch(GOOGLE_SHEETS_CSV_URL);
+        const csvText = await res.text();
+        const rows = parseSimpleCSV(csvText);
+        // 1行目をヘッダーとして2行目以降をマッピング（列順：日程, タイトル, 詳細）
+        const events = rows.slice(1).filter(r => r.length >= 2).map(r => ({
+          date: r[0] || "",
+          title: r[1] || "",
+          detail: r[2] || ""
+        }));
+        if (events.length > 0) {
+          renderEvents(events);
+          statusEl.textContent = "データソース：Googleスプレッドシートより最新情報を自動同期済み";
+        } else {
+          renderEvents(fallbackEvents);
+        }
+      } catch (err) {
+        renderEvents(fallbackEvents);
+        statusEl.textContent = "データソース：スプレッドシート接続エラーのため標準データを表示中";
+      }
+    }
+
+    function renderEvents(events) {
+      const listEl = document.getElementById('eventList');
+      listEl.innerHTML = events.map(ev => `
+        <li class="event-item">
+          <span class="event-date">${escapeHtml(ev.date)}</span>
+          <div class="event-content">
+            <strong>${escapeHtml(ev.title)}</strong>
+            <span>${escapeHtml(ev.detail)}</span>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    /* =====================================================================
+       機能3：京都市オープンデータ（標準収録 ＋ 手持ちCSVアップロード対応）
+       ===================================================================== */
+    let currentOpenDataHeaders = ["施設・スポット名", "エリア・所在地", "分類・設備", "備考・利用時間"];
+    let currentOpenDataRows = [
+      ["京都市河原町三条観光情報コーナー", "中京区河原町通三条下る", "観光案内所 / 無料Wi-Fi", "9:00〜19:00 / 多言語パンフレット配布"],
+      ["京都総合観光案内所（京なび）", "下京区烏丸通塩小路下る（京都駅ビル2F）", "総合案内所 / Wi-Fi / 手荷物案内", "8:30〜19:00 / 乗車券販売・宿泊案内"],
+      ["祇園四条駅 周辺公衆トイレ・案内板", "東山区四条通大和大路西入", "バリアフリートイレ / Wi-Fi", "24時間利用可能 / 祇園・八坂神社方面最寄り"],
+      ["嵐山観光案内所（嵐電嵐山駅構内）", "右京区嵯峨天龍寺造路町", "観光案内 / 無料Wi-Fi", "9:00〜17:30 / 渡月橋・竹林の小径エリア"],
+      ["二条城前 観光休憩所・Wi-Fiスポット", "中京区二条通堀川西入", "休憩所 / KYOTO_WiFi", "8:45〜17:00 / 元離宮二条城入口付近"],
+      ["岡崎公園・平安神宮前 観光案内スポット", "左京区岡崎最勝寺町", "文化施設案内 / 無料Wi-Fi", "美術館・動物園・南禅寺方面の拠点"]
+    ];
+
+    function renderOpenDataTable(headers, rows) {
+      const thead = document.getElementById('openDataHeader');
+      const tbody = document.getElementById('openDataBody');
+      const countEl = document.getElementById('openDataCount');
+
+      thead.innerHTML = headers.map(h => `<th>${escapeHtml(h)}</th>`).join('');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${headers.length}" style="text-align:center; color:var(--text-muted);">該当するデータが見つかりませんでした。</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map(row => 
+          `<tr>${headers.map((_, idx) => `<td>${escapeHtml(row[idx] || "")}</td>`).join('')}</tr>`
+        ).join('');
+      }
+      countEl.textContent = `表示件数：${rows.length}件（京都市オープンデータ形式CSVの読み込み・検索に対応）`;
+    }
+
+    function filterOpenData() {
+      const keyword = document.getElementById('openDataSearch').value.trim().toLowerCase();
+      if (!keyword) {
+        renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
+        return;
+      }
+      const filtered = currentOpenDataRows.filter(row => 
+        row.some(cell => String(cell).toLowerCase().includes(keyword))
+      );
+      renderOpenDataTable(currentOpenDataHeaders, filtered);
+    }
+
+    // ローカルの京都市オープンデータCSVファイルを読み込む
+    function handleCsvUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result;
+        const parsed = parseSimpleCSV(text);
+        if (parsed.length >= 2) {
+          // 列が多すぎるオープンデータCSVでも見やすいよう先頭5列まで表示
+          currentOpenDataHeaders = parsed[0].slice(0, 5);
+          currentOpenDataRows = parsed.slice(1).filter(r => r.join('').trim() !== '').map(r => r.slice(0, 5));
+          document.getElementById('openDataSearch').value = "";
+          renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    // 簡易CSVパーサー
+    function parseSimpleCSV(text) {
+      const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+      return lines.map(line => {
+        const result = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            result.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 初期実行
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchKyotoLiveWeather();
+      loadGoogleSheetsData();
+      renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
+    });
   </script>
 
 </body>
