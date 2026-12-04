@@ -226,11 +226,6 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-bottom: 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
     }
 
     .event-list {
@@ -278,7 +273,7 @@
     }
 
     /* =========================================
-       3. 京都市オープンデータ（CSV連携・検索）
+       3. GitHub CSV連携（京都市オープンデータ検索）
        ========================================= */
     .opendata-box {
       background-color: var(--bg-card);
@@ -290,14 +285,13 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
       align-items: center;
     }
 
     .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.65rem 0.9rem;
+      width: 100%;
+      padding: 0.7rem 0.9rem;
       border: 1px solid var(--border-line);
       background-color: var(--bg-washi);
       font-family: inherit;
@@ -305,28 +299,9 @@
       color: var(--text-sumi);
     }
 
-    .csv-upload-label {
-      font-family: sans-serif;
-      font-size: 0.8rem;
-      background-color: var(--accent-matcha);
-      color: var(--bg-washi);
-      padding: 0.68rem 1rem;
-      cursor: pointer;
-      display: inline-block;
-      transition: opacity 0.2s;
-    }
-
-    .csv-upload-label:hover {
-      opacity: 0.88;
-    }
-
-    #csvFileInput {
-      display: none;
-    }
-
     .opendata-table-wrap {
       overflow-x: auto;
-      max-height: 340px;
+      max-height: 360px;
       border: 1px solid var(--border-line);
     }
 
@@ -358,7 +333,8 @@
     }
 
     .opendata-note {
-      font-size: 0.8rem;
+      font-family: sans-serif;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 0.8rem;
     }
@@ -549,23 +525,19 @@
         <div class="sheets-status">
           <span id="sheetsStatusText">データソース：内蔵サンプル（GoogleスプレッドシートURL設定で自動同期）</span>
         </div>
-        <ul class="event-list" id="eventList">
-          <!-- JavaScriptで自動描画 -->
-        </ul>
+        <ul class="event-list" id="eventList"></ul>
       </div>
     </section>
 
-    <!-- 3. 京都市オープンデータ（CSV読み込み・検索） -->
+    <!-- 3. GitHub CSV連携（京都市オープンデータ検索） -->
     <section>
       <h2 class="section-title">
         京都市オープンデータ 観光施設・Wi-Fi案内
-        <span class="badge-live">OPEN DATA</span>
+        <span class="badge-live">GITHUB CSV</span>
       </h2>
       <div class="opendata-box">
         <div class="opendata-controls">
-          <input type="text" id="openDataSearch" class="search-input" placeholder="エリア名・施設名・種別で絞り込み（例：東山、Wi-Fi、案内所）" oninput="filterOpenData()">
-          <label class="csv-upload-label" for="csvFileInput">京都市CSVを読み込む</label>
-          <input type="file" id="csvFileInput" accept=".csv" onchange="handleCsvUpload(event)">
+          <input type="text" id="openDataSearch" class="search-input" placeholder="エリア名・施設名・設備で絞り込み（例：東山、Wi-Fi、案内所）" oninput="filterOpenData()">
         </div>
 
         <div class="opendata-table-wrap">
@@ -578,12 +550,10 @@
                 <th>備考・利用時間</th>
               </tr>
             </thead>
-            <tbody id="openDataBody">
-              <!-- JavaScriptで自動描画 -->
-            </tbody>
+            <tbody id="openDataBody"></tbody>
           </table>
         </div>
-        <p class="opendata-note" id="openDataCount">※京都市オープンデータポータル等で公開されているCSVファイルを読み込んで表示することも可能です。</p>
+        <p class="opendata-note" id="openDataStatus">GitHub CSV読み込み待機中...</p>
       </div>
     </section>
 
@@ -712,7 +682,6 @@
       }
     };
 
-    // WMO天気コードを日本語に変換
     function getWeatherText(code) {
       if (code === 0) return "快晴";
       if (code <= 3) return "晴れ・薄曇り";
@@ -723,7 +692,6 @@
       return "雷雨・荒天";
     }
 
-    // 気温に応じた服装アドバイス生成
     function getClothingAdviceByTemp(temp) {
       if (temp < 8) return "盆地特有の底冷えが感じられる気温です。厚手のコートやダウン、マフラー・手袋などしっかりとした防寒着でお出かけください。";
       if (temp < 15) return "肌寒さを感じる気候です。トレンチコートやジャケット、ニットなど重ね着できる服装がおすすめです。";
@@ -732,7 +700,6 @@
       return "厳しい暑さです。涼しい服装と帽子・日傘を用意し、こまめな水分補給を心がけて散策してください。";
     }
 
-    // 京都市（35.0116, 135.7681）の現在気象をOpen-Meteoから取得
     async function fetchKyotoLiveWeather() {
       try {
         const url = "https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FTokyo";
@@ -785,7 +752,6 @@
     /* =====================================================================
        機能2：Googleスプレッドシート連携（CSV公開URLから自動取得）
        ===================================================================== */
-    // ★ご自身のGoogleスプレッドシートを「ファイル > 共有 > ウェブに公開 > CSV」で公開したURLをここに貼ると自動反映されます
     const GOOGLE_SHEETS_CSV_URL = ""; 
 
     const fallbackEvents = [
@@ -796,7 +762,6 @@
     ];
 
     async function loadGoogleSheetsData() {
-      const listEl = document.getElementById('eventList');
       const statusEl = document.getElementById('sheetsStatusText');
 
       if (!GOOGLE_SHEETS_CSV_URL) {
@@ -808,7 +773,6 @@
         const res = await fetch(GOOGLE_SHEETS_CSV_URL);
         const csvText = await res.text();
         const rows = parseSimpleCSV(csvText);
-        // 1行目をヘッダーとして2行目以降をマッピング（列順：日程, タイトル, 詳細）
         const events = rows.slice(1).filter(r => r.length >= 2).map(r => ({
           date: r[0] || "",
           title: r[1] || "",
@@ -840,8 +804,12 @@
     }
 
     /* =====================================================================
-       機能3：京都市オープンデータ（標準収録 ＋ 手持ちCSVアップロード対応）
+       機能3：GitHub上のCSVファイルを自動読み込み（京都市オープンデータ）
        ===================================================================== */
+    // ★GitHubリポジトリに置いたCSVのパス（または raw.githubusercontent.com のURL）を指定
+    // 同じリポジトリ内に kyoto_opendata.csv を置く場合は "./kyoto_opendata.csv" のままで自動取得されます
+    const GITHUB_CSV_URL = "./kyoto_opendata.csv";
+
     let currentOpenDataHeaders = ["施設・スポット名", "エリア・所在地", "分類・設備", "備考・利用時間"];
     let currentOpenDataRows = [
       ["京都市河原町三条観光情報コーナー", "中京区河原町通三条下る", "観光案内所 / 無料Wi-Fi", "9:00〜19:00 / 多言語パンフレット配布"],
@@ -852,10 +820,31 @@
       ["岡崎公園・平安神宮前 観光案内スポット", "左京区岡崎最勝寺町", "文化施設案内 / 無料Wi-Fi", "美術館・動物園・南禅寺方面の拠点"]
     ];
 
+    async function loadGitHubCsvData() {
+      const statusEl = document.getElementById('openDataStatus');
+      try {
+        const res = await fetch(GITHUB_CSV_URL);
+        if (!res.ok) throw new Error("CSV not found");
+        const csvText = await res.text();
+        const parsed = parseSimpleCSV(csvText);
+
+        if (parsed.length >= 2) {
+          currentOpenDataHeaders = parsed[0].slice(0, 5);
+          currentOpenDataRows = parsed.slice(1).filter(r => r.join('').trim() !== '').map(r => r.slice(0, 5));
+          renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
+          statusEl.textContent = `データソース：GitHubリポジトリ（${GITHUB_CSV_URL}）より ${currentOpenDataRows.length}件 読み込み完了`;
+          return;
+        }
+      } catch (e) {
+        // GitHub上にまだCSVが置かれていない場合やローカル直開き時はフォールバック表示
+        renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
+        statusEl.textContent = `表示件数：${currentOpenDataRows.length}件（GitHub上に「kyoto_opendata.csv」を配置すると自動反映されます）`;
+      }
+    }
+
     function renderOpenDataTable(headers, rows) {
       const thead = document.getElementById('openDataHeader');
       const tbody = document.getElementById('openDataBody');
-      const countEl = document.getElementById('openDataCount');
 
       thead.innerHTML = headers.map(h => `<th>${escapeHtml(h)}</th>`).join('');
       if (rows.length === 0) {
@@ -865,7 +854,6 @@
           `<tr>${headers.map((_, idx) => `<td>${escapeHtml(row[idx] || "")}</td>`).join('')}</tr>`
         ).join('');
       }
-      countEl.textContent = `表示件数：${rows.length}件（京都市オープンデータ形式CSVの読み込み・検索に対応）`;
     }
 
     function filterOpenData() {
@@ -878,26 +866,6 @@
         row.some(cell => String(cell).toLowerCase().includes(keyword))
       );
       renderOpenDataTable(currentOpenDataHeaders, filtered);
-    }
-
-    // ローカルの京都市オープンデータCSVファイルを読み込む
-    function handleCsvUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const text = e.target.result;
-        const parsed = parseSimpleCSV(text);
-        if (parsed.length >= 2) {
-          // 列が多すぎるオープンデータCSVでも見やすいよう先頭5列まで表示
-          currentOpenDataHeaders = parsed[0].slice(0, 5);
-          currentOpenDataRows = parsed.slice(1).filter(r => r.join('').trim() !== '').map(r => r.slice(0, 5));
-          document.getElementById('openDataSearch').value = "";
-          renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
-        }
-      };
-      reader.readAsText(file, "UTF-8");
     }
 
     // 簡易CSVパーサー
@@ -935,7 +903,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       fetchKyotoLiveWeather();
       loadGoogleSheetsData();
-      renderOpenDataTable(currentOpenDataHeaders, currentOpenDataRows);
+      loadGitHubCsvData();
     });
   </script>
 
